@@ -1,0 +1,2 @@
+@echo off
+pyinstaller --onefile --noconsole --add-data "payloads;payloads" --hidden-import payloads.core_utils --hidden-import payloads.killswitch --hidden-import payloads.wifi_stealer --hidden-import payloads.adware_injector --hidden-import payloads.slowdown_bomb --hidden-import payloads.launcher --name smiley_face_payloads run_all.py
