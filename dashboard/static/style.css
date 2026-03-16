@@ -1,4 +1,4 @@
-﻿/* style.css - Cyberpunk dashboard theme */
+/* style.css - Cyberpunk dashboard theme */
 
 /* Global reset */
 * {
@@ -222,6 +222,65 @@ h2 {
 
 .btn-primary:hover {
   box-shadow: 0 0 30px rgba(0, 214, 255, 0.3);
+}
+
+.btn-sm {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+}
+
+.btn-sm:hover {
+  transform: scale(1.05);
+}
+
+.btn-sm.btn-green {
+  background: rgba(77, 247, 177, 0.15);
+  border-color: rgba(77, 247, 177, 0.3);
+  color: #4df7b1;
+}
+
+.btn-sm.btn-green:hover {
+  background: rgba(77, 247, 177, 0.3);
+  box-shadow: 0 0 10px rgba(77, 247, 177, 0.3);
+}
+
+.btn-sm.btn-red {
+  background: rgba(255, 59, 129, 0.15);
+  border-color: rgba(255, 59, 129, 0.3);
+  color: #ff3b81;
+}
+
+.btn-sm.btn-red:hover {
+  background: rgba(255, 59, 129, 0.3);
+  box-shadow: 0 0 10px rgba(255, 59, 129, 0.3);
+}
+
+.module-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.3rem 0.5rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.module-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  min-width: 65px;
 }
 
 .tabs {

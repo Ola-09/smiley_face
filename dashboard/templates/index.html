@@ -83,7 +83,7 @@
         <input type="text" id="search" class="input-glow" placeholder="Search hostname or IP…" autocomplete="off">
         <div id="victims-list" style="margin-top: 1.25rem;">
           {% for v in victims %}
-          <div class="card" data-host="{{ v[2] }}" data-ip="{{ v[3] }}">
+          <div class="card" data-host="{{ v[2] }}" data-ip="{{ v[3] }}" data-victim-id="{{ v[1] }}">
             <div class="panel-title">
               <div>
                 <strong>{{ v[2] }}</strong>
@@ -98,12 +98,25 @@
               <div><strong>WiFi:</strong> {{ v[6] | length if v[6] else 0 }}</div>
             </div>
             <div class="flex flex-wrap gap-2" style="margin-top: 1rem;">
-              <form action="/command" method="POST" class="inline">
-                <input type="hidden" name="victim_id" value="{{ v[1] }}">
-                <input type="hidden" name="module" value="all">
-                <button name="action" value="start" class="btn btn-green">ALL ON</button>
-                <button name="action" value="stop" class="btn btn-red">ALL OFF</button>
-              </form>
+              <div class="module-controls">
+                <span class="module-label">WiFi:</span>
+                <button class="btn-sm btn-green" data-cmd-victim="{{ v[1] }}" data-cmd-module="wifi" data-cmd-action="start">ON</button>
+                <button class="btn-sm btn-red" data-cmd-victim="{{ v[1] }}" data-cmd-module="wifi" data-cmd-action="stop">OFF</button>
+              </div>
+              <div class="module-controls">
+                <span class="module-label">Adware:</span>
+                <button class="btn-sm btn-green" data-cmd-victim="{{ v[1] }}" data-cmd-module="adware" data-cmd-action="start">ON</button>
+                <button class="btn-sm btn-red" data-cmd-victim="{{ v[1] }}" data-cmd-module="adware" data-cmd-action="stop">OFF</button>
+              </div>
+              <div class="module-controls">
+                <span class="module-label">Slowdown:</span>
+                <button class="btn-sm btn-green" data-cmd-victim="{{ v[1] }}" data-cmd-module="slowdown" data-cmd-action="start">ON</button>
+                <button class="btn-sm btn-red" data-cmd-victim="{{ v[1] }}" data-cmd-module="slowdown" data-cmd-action="stop">OFF</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2" style="margin-top: 0.5rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.5rem;">
+              <button class="btn btn-green" data-cmd-victim="{{ v[1] }}" data-cmd-module="all" data-cmd-action="start">ALL ON</button>
+              <button class="btn btn-red" data-cmd-victim="{{ v[1] }}" data-cmd-module="all" data-cmd-action="stop">ALL OFF</button>
               <button class="btn btn-gray" data-details="{{ v[1] }}">Details</button>
             </div>
           </div>

